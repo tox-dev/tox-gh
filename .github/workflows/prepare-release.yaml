@@ -22,7 +22,7 @@ permissions: {}
 jobs:
   prepare:
     name: 🏷️ Prepare Towncrier release
-    uses: tox-dev/github-workflows/.github/workflows/prepare-towncrier-release.yaml@b34c57a8a06e7b043c2ddd0b6b7a8a778d7aa8f7 # 6.8.5
+    uses: tox-dev/github-workflows/.github/workflows/prepare-towncrier-release.yaml@04cbbe29de78a2da481aaeb40231b7ef5ec262c9 # 6.8.8
     permissions:
       contents: read
       pull-requests: read
