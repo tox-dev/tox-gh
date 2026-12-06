@@ -219,6 +219,37 @@ def test_gh_notest_closes_install_group(
     ]
 
 
+@pytest.mark.parametrize("name", ["a", "b"])
+def test_gh_parallel_groups_wrap_env_output(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, name: str
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TOXENV", raising=False)
+    ini = f"""
+    [testenv]
+    package = skip
+    commands = python -c 'print("output of {{env_name}}")'
+    [gh]
+    python =
+        {sys.version_info[0]} = a, b
+    """
+    result = tox_project({"tox.ini": ini}).run("p")
+    result.assert_success()
+
+    lines = result.out.splitlines()
+    at = lines.index(f"{name}: freeze> python -m pip freeze --all")
+    assert lines[at - 1 : at + 7] == [
+        "::group::tox:install",
+        f"{name}: freeze> python -m pip freeze --all",
+        lines[at + 1],  # freeze list
+        "::endgroup::",
+        f"::group::tox:{name}",
+        lines[at + 4],  # the command
+        f"output of {name}",
+        "::endgroup::",
+    ]
+
+
 def test_gh_install_fail_closes_install_group(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tox_project: ToxProjectCreator
 ) -> None:
