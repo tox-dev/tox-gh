@@ -351,6 +351,25 @@ def test_freethreaded_python_detection(
     assert f"tox-gh set {expected}" in result.out
 
 
+@pytest.mark.parametrize(
+    ("major_minor", "ini_python", "expected"),
+    [
+        pytest.param("3.14t", "3.14t=threaded\n    3.14=standard\n    3=major", "threaded", id="freethreaded-key"),
+        pytest.param("3.14t", "3.14=standard\n    3=major", "standard", id="freethreaded-falls-back-to-minor"),
+        pytest.param("3.14", "3.14t=threaded\n    3.14=standard\n    3=major", "standard", id="standard"),
+        pytest.param("3.14t", "3=major", "major", id="freethreaded-falls-back-to-major"),
+    ],
+)
+def test_major_minor_env_var_fallback(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, major_minor: str, ini_python: str, expected: str
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("TOX_GH_MAJOR_MINOR", major_minor)
+    result = tox_project({"tox.ini": f"[testenv]\npackage=skip\n[gh]\npython=\n    {ini_python}"}).run("-l")
+    result.assert_success()
+    assert f"tox-gh set {expected}" in result.out
+
+
 def test_python_detection_fails(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tox_project: ToxProjectCreator
 ) -> None:
