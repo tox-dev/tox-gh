@@ -2,6 +2,22 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-9-5"></a>
+
+## 1.9.5 (2026-12-06)
+
+<a name="release-1-9-5-fixed"></a>
+
+### Fixed
+
+- Close the `tox:install` log group when an environment ends without running its commands, with `--notest` or after a
+  failed install, and open none for the provision environment; before, the rest of the run, the final report included,
+  stayed inside that group ([#361](https://github.com/tox-dev/tox-gh/pull/361)) by
+  [@vinilpolepalli](https://github.com/vinilpolepalli) and [@gaborbernat](https://github.com/gaborbernat).
+- Fall back to the standard version key when `TOX_GH_MAJOR_MINOR` names a freethreaded version: `3.14t` now tries `3.14`
+  before `3`, as automatic detection already did ([#362](https://github.com/tox-dev/tox-gh/pull/362)) by
+  [@vinilpolepalli](https://github.com/vinilpolepalli) and [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-9-4"></a>
 
 ## 1.9.4 (2026-11-18)
