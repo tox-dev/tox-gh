@@ -161,4 +161,17 @@ def _write_to_summary(*, success: bool, message: str) -> None:
         print(f"{success_str}: {message}", file=summary_file)
 
 
+@impl
+def tox_env_teardown(tox_env: ToxEnv) -> None:
+    """
+    Close the install group of an environment that ends without running its commands.
+
+    :param tox_env: the tox environment
+    """
+    # with --notest, or when the setup fails, tox_before_run_commands never runs to close the group
+    if tox_env.core["is_on_gh_action"] and getattr(_STATE, "installing", False):
+        _STATE.installing = False
+        print("::endgroup::")  # ruff:ignore[print] GitHub reads workflow commands from stdout
+
+
 __all__: list[str] = []

@@ -186,6 +186,77 @@ def test_gh_fail(
     assert ":negative_squared_cross_mark:: b" in summary_text
 
 
+def test_gh_notest_closes_install_group(
+    monkeypatch: MonkeyPatch, mocker: MockerFixture, tox_project: ToxProjectCreator
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TOXENV", raising=False)
+    ini = f"""
+    [testenv]
+    package = skip
+    [gh]
+    python =
+        {sys.version_info[0]} = a, b
+    """
+    result = tox_project({"tox.ini": ini}).run("r", "--notest")
+    result.assert_success()
+
+    assert result.out.splitlines() == [
+        "ROOT: running tox-gh",
+        "ROOT: tox-gh set a, b",
+        "::group::tox:install",
+        "a: freeze> python -m pip freeze --all",
+        mocker.ANY,  # freeze list
+        "::endgroup::",
+        mocker.ANY,  # a finished
+        "::group::tox:install",
+        "b: freeze> python -m pip freeze --all",
+        mocker.ANY,  # freeze list
+        "::endgroup::",
+        mocker.ANY,  # a status
+        mocker.ANY,  # b status
+        mocker.ANY,  # outcome
+    ]
+
+
+def test_gh_install_fail_closes_install_group(
+    monkeypatch: MonkeyPatch, mocker: MockerFixture, tox_project: ToxProjectCreator
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("PIP_NO_INDEX", "1")
+    monkeypatch.delenv("TOXENV", raising=False)
+    ini = f"""
+    [testenv]
+    package = skip
+    [testenv:a]
+    deps = tox-gh-missing-dependency
+    [gh]
+    python =
+        {sys.version_info[0]} = a, b
+    """
+    result = tox_project({"tox.ini": ini}).run()
+    result.assert_failed()
+
+    assert result.out.splitlines() == [
+        "ROOT: running tox-gh",
+        "ROOT: tox-gh set a, b",
+        "::group::tox:install",
+        "a: install_deps> python -I -m pip install tox-gh-missing-dependency",
+        mocker.ANY,  # a: exit 1
+        "::endgroup::",
+        mocker.ANY,  # a finished
+        "::group::tox:install",
+        "b: freeze> python -m pip freeze --all",
+        mocker.ANY,  # freeze list
+        "::endgroup::",
+        "::group::tox:b",
+        "::endgroup::",
+        mocker.ANY,  # a status
+        mocker.ANY,  # b status
+        mocker.ANY,  # outcome
+    ]
+
+
 def test_gh_single_env_ok(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, summary_output_path: Path) -> None:
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.delenv("TOXENV", raising=False)
