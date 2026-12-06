@@ -257,6 +257,23 @@ def test_gh_install_fail_closes_install_group(
     ]
 
 
+def test_gh_provision_opens_no_install_group(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("PIP_NO_INDEX", "1")
+    monkeypatch.delenv("TOXENV", raising=False)
+    ini = """
+    [tox]
+    requires = tox-gh-missing-dependency
+    [testenv]
+    package = skip
+    """
+    result = tox_project({"tox.ini": ini}).run("r")
+    result.assert_failed()
+
+    provision_install = "install_deps> python -I -m pip install tox tox-gh-missing-dependency"
+    assert (provision_install in result.out, "::group::tox:install" in result.out) == (True, False)
+
+
 def test_gh_single_env_ok(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, summary_output_path: Path) -> None:
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     monkeypatch.delenv("TOXENV", raising=False)
