@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import os
 import pathlib
+import re
 import shutil
 import sys
 import threading
@@ -86,12 +87,10 @@ class _GhActionsConfigSet(ConfigSet):
 def _get_python_version_keys() -> list[str]:
     if os.environ.get("TOX_GH_MAJOR_MINOR", ""):
         major_minor_version = os.environ["TOX_GH_MAJOR_MINOR"]
-        keys = [major_minor_version]
         # a freethreaded version such as 3.14t falls back to 3.14, as it does when detected
-        if major_minor_version.endswith("t") and major_minor_version[:-1].replace(".", "").isdigit():
-            keys.append(major_minor_version[:-1])
-        keys.append(major_minor_version.split(".")[0])
-        return keys
+        if _FREETHREADED_VERSION.fullmatch(major_minor_version):
+            return [major_minor_version, major_minor_version[:-1], major_minor_version.split(".")[0]]
+        return [major_minor_version, major_minor_version.split(".")[0]]
     python_exe = shutil.which("python") or sys.executable
     if (info := PythonInfo.from_exe(exe=python_exe)) is None:
         msg = f"failed to detect Python version from {python_exe}, set TOX_GH_MAJOR_MINOR environment variable"
@@ -105,6 +104,9 @@ def _get_python_version_keys() -> list[str]:
     if getattr(info, "free_threaded", False):
         return [f"{major_minor_version}t", major_minor_version, major_version]
     return [major_minor_version, major_version]
+
+
+_FREETHREADED_VERSION: Final[re.Pattern[str]] = re.compile(r"\d+\.\d+t")
 
 
 _STATE: Final[threading.local] = threading.local()
