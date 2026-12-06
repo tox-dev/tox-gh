@@ -86,7 +86,12 @@ class _GhActionsConfigSet(ConfigSet):
 def _get_python_version_keys() -> list[str]:
     if os.environ.get("TOX_GH_MAJOR_MINOR", ""):
         major_minor_version = os.environ["TOX_GH_MAJOR_MINOR"]
-        return [major_minor_version, major_minor_version.split(".")[0]]
+        keys = [major_minor_version]
+        # a freethreaded version such as 3.14t falls back to 3.14, as it does when detected
+        if major_minor_version.endswith("t") and major_minor_version[:-1].replace(".", "").isdigit():
+            keys.append(major_minor_version[:-1])
+        keys.append(major_minor_version.split(".")[0])
+        return keys
     python_exe = shutil.which("python") or sys.executable
     if (info := PythonInfo.from_exe(exe=python_exe)) is None:
         msg = f"failed to detect Python version from {python_exe}, set TOX_GH_MAJOR_MINOR environment variable"
