@@ -238,13 +238,13 @@ def test_gh_parallel_groups_wrap_env_output(
 
     lines = result.out.splitlines()
     at = lines.index(f"{name}: freeze> python -m pip freeze --all")
-    assert lines[at - 1 : at + 7] == [
+    # the line after the freeze command lists the seeded packages, whose versions vary
+    assert lines[at - 1 : at + 1] + lines[at + 2 : at + 7] == [
         "::group::tox:install",
         f"{name}: freeze> python -m pip freeze --all",
-        lines[at + 1],  # freeze list
         "::endgroup::",
         f"::group::tox:{name}",
-        lines[at + 4],  # the command
+        f"{name}: commands[0]> python -c 'print(\"output of {name}\")'",
         f"output of {name}",
         "::endgroup::",
     ]
