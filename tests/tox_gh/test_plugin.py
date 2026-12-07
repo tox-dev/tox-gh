@@ -228,12 +228,13 @@ def test_gh_parallel_groups_wrap_env_output(
     ini = f"""
     [testenv]
     package = skip
-    commands = python -c 'print("output of {{env_name}}")'
+    commands = python show.py {{env_name}}
     [gh]
     python =
         {sys.version_info[0]} = a, b
     """
-    result = tox_project({"tox.ini": ini}).run("p")
+    # a script keeps the command free of quoting, which differs between POSIX and Windows
+    result = tox_project({"tox.ini": ini, "show.py": "import sys\nprint('output of', sys.argv[1])\n"}).run("p")
     result.assert_success()
 
     lines = result.out.splitlines()
@@ -244,7 +245,7 @@ def test_gh_parallel_groups_wrap_env_output(
         f"{name}: freeze> python -m pip freeze --all",
         "::endgroup::",
         f"::group::tox:{name}",
-        f"{name}: commands[0]> python -c 'print(\"output of {name}\")'",
+        f"{name}: commands[0]> python show.py {name}",
         f"output of {name}",
         "::endgroup::",
     ]
