@@ -39,7 +39,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: 🐍 Install uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.1
         with:
           version: latest-known
           python-version: "3.15"
@@ -86,7 +86,7 @@ jobs:
       dry-run: true
   hooks:
     name: 🧹 Hooks under the cooldown
-    uses: tox-dev/github-workflows/.github/workflows/cooled-hooks.yaml@04cbbe29de78a2da481aaeb40231b7ef5ec262c9 # 6.8.8
+    uses: tox-dev/github-workflows/.github/workflows/cooled-hooks.yaml@274e22ea0ef577fc2bd0d4b9a4ac0d96e21e049d # 6.8.9
     permissions:
       contents: read
   gate:
@@ -96,6 +96,6 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: 🚦 Require all needed jobs to pass
-        uses: tox-dev/github-workflows/required-checks@6.8.8
+        uses: tox-dev/github-workflows/required-checks@6.8.9
         with:
           needs: ${{ toJSON(needs) }}
