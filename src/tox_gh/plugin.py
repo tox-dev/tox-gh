@@ -133,8 +133,7 @@ def tox_on_install(tox_env: ToxEnv, arguments: Any, section: str, of_type: str) 
 
 
 def _workflow_command(tox_env: ToxEnv, command: str) -> None:
-    # tox p buffers each environment's output and prints it when the environment ends, so the command goes to the same
-    # stream to land next to the output it groups
+    # tox p buffers each environment's output until it ends, so the command must go to that same buffer
     print(command, file=tox_env.log_handler.stdout, flush=True)
 
 
