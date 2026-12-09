@@ -219,6 +219,38 @@ def test_gh_notest_closes_install_group(
     ]
 
 
+@pytest.mark.parametrize("name", ["a", "b"])
+def test_gh_parallel_groups_wrap_env_output(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, name: str
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TOXENV", raising=False)
+    ini = f"""
+    [testenv]
+    package = skip
+    commands = python show.py {{env_name}}
+    [gh]
+    python =
+        {sys.version_info[0]} = a, b
+    """
+    # a script keeps the command free of quoting, which differs between POSIX and Windows
+    result = tox_project({"tox.ini": ini, "show.py": "import sys\nprint('output of', sys.argv[1])\n"}).run("p")
+    result.assert_success()
+
+    lines = result.out.splitlines()
+    at = lines.index(f"{name}: freeze> python -m pip freeze --all")
+    # the line after the freeze command lists the seeded packages, whose versions vary
+    assert lines[at - 1 : at + 1] + lines[at + 2 : at + 7] == [
+        "::group::tox:install",
+        f"{name}: freeze> python -m pip freeze --all",
+        "::endgroup::",
+        f"::group::tox:{name}",
+        f"{name}: commands[0]> python show.py {name}",
+        f"output of {name}",
+        "::endgroup::",
+    ]
+
+
 def test_gh_install_fail_closes_install_group(
     monkeypatch: MonkeyPatch, mocker: MockerFixture, tox_project: ToxProjectCreator
 ) -> None:

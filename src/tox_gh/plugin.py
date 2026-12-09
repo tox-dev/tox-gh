@@ -129,7 +129,12 @@ def tox_on_install(tox_env: ToxEnv, arguments: Any, section: str, of_type: str) 
         and not getattr(_STATE, "installing", False)
     ):
         _STATE.installing = True
-        print("::group::tox:install")  # ruff:ignore[print] GitHub reads workflow commands from stdout
+        _workflow_command(tox_env, "::group::tox:install")
+
+
+def _workflow_command(tox_env: ToxEnv, command: str) -> None:
+    # tox p buffers each environment's output until it ends, so the command must go to that same buffer
+    print(command, file=tox_env.log_handler.stdout, flush=True)
 
 
 @impl
@@ -140,16 +145,16 @@ def tox_before_run_commands(tox_env: ToxEnv) -> None:
     :param tox_env: the tox environment
     """
     if tox_env.core["is_on_gh_action"]:
-        _end_install_group()
+        _end_install_group(tox_env)
         # Always open the test execution group
-        print(f"::group::tox:{tox_env.name}")  # ruff:ignore[print] GitHub reads workflow commands from stdout
+        _workflow_command(tox_env, f"::group::tox:{tox_env.name}")
 
 
-def _end_install_group() -> None:
+def _end_install_group(tox_env: ToxEnv) -> None:
     # lock-based runners may run commands without an install, so the group may not be open
     if getattr(_STATE, "installing", False):
         _STATE.installing = False
-        print("::endgroup::")  # ruff:ignore[print] GitHub reads workflow commands from stdout
+        _workflow_command(tox_env, "::endgroup::")
 
 
 @impl
@@ -162,7 +167,7 @@ def tox_after_run_commands(tox_env: ToxEnv, exit_code: int, outcomes: list[Outco
     :param outcomes: list of outcomes
     """
     if tox_env.core["is_on_gh_action"]:
-        print("::endgroup::")  # ruff:ignore[print] GitHub reads workflow commands from stdout
+        _workflow_command(tox_env, "::endgroup::")
         if _WILL_RUN_MULTIPLE_ENVS:
             _write_to_summary(success=exit_code == Outcome.OK, message=tox_env.name)
 
@@ -185,7 +190,7 @@ def tox_env_teardown(tox_env: ToxEnv) -> None:
     """
     # with --notest, or when the setup fails, tox_before_run_commands never runs to close the group
     if tox_env.core["is_on_gh_action"]:
-        _end_install_group()
+        _end_install_group(tox_env)
 
 
 __all__: list[str] = []
