@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-9-6"></a>
+
+## 1.9.6 (2026-12-09)
+
+<a name="release-1-9-6-fixed"></a>
+
+### Fixed
+
+- With `tox p`, each log group now wraps its environment's output instead of showing up empty before it
+  ([#363](https://github.com/tox-dev/tox-gh/pull/363)) by [@vinilpolepalli](https://github.com/vinilpolepalli) and
+  [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-9-5"></a>
 
 ## 1.9.5 (2026-12-06)
