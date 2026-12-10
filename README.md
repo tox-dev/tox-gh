@@ -345,7 +345,8 @@ env:
 
 **Optional**: Explicitly specify which tox environments to run.
 
-When set, tox-gh is completely bypassed and tox runs the specified environments.
+When set, tox-gh skips its Python mapping. Commands that accept `-e` use the specified environments. `tox list` and
+`tox depends` use the project configuration.
 
 **Example**:
 
