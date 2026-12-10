@@ -70,6 +70,24 @@ def test_gh_no_matching_python_mapping(monkeypatch: MonkeyPatch, tox_project: To
     assert "tox-gh set" not in result.out
 
 
+def test_gh_list_command(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("TOX_GH_MAJOR_MINOR", f"{sys.version_info[0]}.{sys.version_info[1]}")
+    monkeypatch.delenv("TOXENV", raising=False)
+    ini = f"""
+    [testenv]
+    package = skip
+    [gh]
+    python =
+        {sys.version_info[0]} = a, b
+    """
+    result = tox_project({"tox.ini": ini}).run("l")
+    result.assert_success()
+    assert "tox-gh set a, b" in result.out
+    assert "a -> [no description]" in result.out
+    assert "b -> [no description]" in result.out
+
+
 @pytest.mark.parametrize(
     "version_env",
     [
