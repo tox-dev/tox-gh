@@ -2,6 +2,17 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-9-7"></a>
+
+## 1.9.7 (2026-12-11)
+
+<a name="release-1-9-7-fixed"></a>
+
+### Fixed
+
+- `tox list` and `tox depends` no longer crash in GitHub Actions ([#367](https://github.com/tox-dev/tox-gh/pull/367)) by
+  [@levox00](https://github.com/levox00) and [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-9-6"></a>
 
 ## 1.9.6 (2026-12-09)
