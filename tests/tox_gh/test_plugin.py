@@ -71,6 +71,28 @@ def test_gh_no_matching_python_mapping(monkeypatch: MonkeyPatch, tox_project: To
 
 
 @pytest.mark.parametrize(
+    ("command", "toxenv", "expected"),
+    [
+        pytest.param("list", "", "ci -> [no description]", id="list"),
+        pytest.param("depends", "", "Execution order: ci", id="depends"),
+        pytest.param("list", "explicit", "local -> [no description]", id="list-bypass"),
+        pytest.param("depends", "explicit", "Execution order: local", id="depends-bypass"),
+    ],
+)
+def test_gh_commands_without_env_option(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, command: str, toxenv: str, expected: str
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("TOX_GH_MAJOR_MINOR", "3.12")
+    monkeypatch.setenv("TOXENV", toxenv)
+    result = tox_project({
+        "tox.ini": "[tox]\nenv_list = local\n[testenv]\npackage = skip\n[gh]\npython =\n    3.12 = ci"
+    }).run(command)
+    result.assert_success()
+    assert expected in result.out.splitlines()
+
+
+@pytest.mark.parametrize(
     "version_env",
     [
         pytest.param(f"{sys.version_info.major}.{sys.version_info.minor}", id="env-var"),

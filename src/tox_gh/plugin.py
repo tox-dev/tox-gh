@@ -51,7 +51,8 @@ def tox_add_core_config(core_conf: ConfigSet, state: State) -> None:
     bail_reason = None
     if not core_conf["is_on_gh_action"]:
         bail_reason = "tox is not running in GitHub Actions"
-    elif getattr(state.conf.options.env, "is_default_list", False) is False:
+    # Commands without -e omit env from the parsed options. TOXENV still bypasses the GitHub mapping.
+    elif getattr(state.conf.options, "env", os.environ.get("TOXENV", "")):
         bail_reason = f"envlist is explicitly given via {'TOXENV' if os.environ.get('TOXENV', '') else '-e flag'}"
     if bail_reason is not None:
         _LOGGER.debug("tox-gh won't override envlist because %s", bail_reason)
