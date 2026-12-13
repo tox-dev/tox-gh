@@ -47,6 +47,19 @@ def tox_add_core_config(core_conf: ConfigSet, state: State) -> None:
     core_conf.add_constant(
         keys="is_on_gh_action", desc="flag for running on Github", value=os.environ.get("GITHUB_ACTIONS") == "true"
     )
+    if state.conf.options.command == "schema":
+        # Register [gh] for schema generation without evaluating [gh].base or running GitHub Actions env selection.
+        gh_config = state.conf.get_section_config(
+            Section(None, "gh"), base=None, of_type=_GhActionsConfigSet, for_env=None
+        )
+        gh_config.add_config(
+            keys="base",
+            of_type=list[str],
+            desc="inherit missing keys from these sections",
+            default=[],
+        )
+        _LOGGER.debug("tox-gh won't override envlist because tox is generating the configuration schema")
+        return
 
     bail_reason = None
     if not core_conf["is_on_gh_action"]:

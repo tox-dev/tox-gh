@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import sys
 from typing import TYPE_CHECKING
@@ -90,6 +91,104 @@ def test_gh_commands_without_env_option(
     }).run(command)
     result.assert_success()
     assert expected in result.out.splitlines()
+
+
+@pytest.mark.parametrize(
+    ("github_actions", "toxenv"),
+    [
+        pytest.param("", "", id="local"),
+        pytest.param("true", "", id="github-actions"),
+        pytest.param("true", "explicit", id="github-actions-toxenv"),
+    ],
+)
+def test_gh_schema_includes_gh_section(
+    monkeypatch: MonkeyPatch,
+    mocker: MockerFixture,
+    tox_project: ToxProjectCreator,
+    github_actions: str,
+    toxenv: str,
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", github_actions)
+    monkeypatch.setenv("TOXENV", toxenv)
+    from_exe = mocker.patch.object(PythonInfo, "from_exe", autospec=True)
+    result = tox_project({
+        "tox.toml": (
+            f'env_list = ["local"]\n[env_run_base]\npackage = "skip"\n[gh.python]\n"{sys.version_info[0]}" = ["ci"]\n'
+        )
+    }).run("schema", "--strict")
+    result.assert_success()
+
+    gh_schema = json.loads(result.out)["properties"]["gh"]
+    assert gh_schema["additionalProperties"] is False
+    assert gh_schema["properties"]["python"]["description"] == "python version to mapping"
+    assert not from_exe.called
+    assert "TOX_GH_MAJOR_MINOR" not in os.environ
+
+
+def test_gh_schema_without_gh_section(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator) -> None:
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    result = tox_project({"tox.toml": '[env_run_base]\npackage = "skip"\n'}).run("schema", "--strict")
+    result.assert_success()
+
+    gh_schema = json.loads(result.out)["properties"]["gh"]
+    assert gh_schema["additionalProperties"] is False
+    assert gh_schema["properties"]["python"]["description"] == "python version to mapping"
+    assert gh_schema["properties"]["base"]["description"] == "inherit missing keys from these sections"
+
+
+def test_gh_schema_ignores_non_list_gh_base(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator) -> None:
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    result = tox_project({
+        "tox.toml": (
+            'env_list = ["py"]\n'
+            '[gh]\nbase = "https://github.com"\n'
+            '[env.py]\npackage = "skip"\n'
+            'description = { replace = "ref", of = ["gh", "base"] }\n'
+        )
+    }).run("schema", "--strict")
+    result.assert_success()
+
+    gh_schema = json.loads(result.out)["properties"]["gh"]
+    assert gh_schema["additionalProperties"] is False
+    assert gh_schema["properties"]["python"]["description"] == "python version to mapping"
+    assert gh_schema["properties"]["base"]["description"] == "inherit missing keys from these sections"
+
+
+def test_gh_schema_in_actions_verbose(monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("TOXENV", raising=False)
+    result = tox_project({"tox.toml": '[env_run_base]\npackage = "skip"\n'}).run("schema", "-vv")
+    result.assert_success()
+    assert "tox-gh won't override envlist because tox is generating the configuration schema" in result.out
+
+
+@pytest.mark.parametrize(
+    ("github_actions", "toxenv", "args"),
+    [
+        pytest.param("", "", ("list",), id="local"),
+        pytest.param("true", "py", ("list",), id="toxenv"),
+        pytest.param("true", "", ("config", "-e", "py"), id="e-flag"),
+    ],
+)
+def test_gh_inactive_does_not_load_gh_section(
+    monkeypatch: MonkeyPatch,
+    tox_project: ToxProjectCreator,
+    github_actions: str,
+    toxenv: str,
+    args: tuple[str, ...],
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", github_actions)
+    monkeypatch.setenv("TOXENV", toxenv)
+    result = tox_project({
+        "tox.toml": (
+            'env_list = ["py"]\n'
+            '[gh]\nbase = "https://github.com"\n'
+            '[env.py]\npackage = "skip"\n'
+            'description = { replace = "ref", of = ["gh", "base"] }\n'
+        )
+    }).run(*args)
+    result.assert_success()
+    assert "https://github.com" in result.out
 
 
 @pytest.mark.parametrize(
