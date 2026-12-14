@@ -390,6 +390,9 @@ Single-environment runs don't produce summary output.
 The plugin activates when `GITHUB_ACTIONS=true`, no explicit `-e` flag was passed to tox, and the `TOXENV` environment
 variable is not set. Otherwise it remains inactive.
 
+`tox schema` always includes `[gh]` in the schema. It skips environment selection so the plugin's log messages stay out
+of the JSON output.
+
 #### Environment Selection
 
 When active, the plugin first detects the Python version and returns a prioritized key list. It looks up the first
