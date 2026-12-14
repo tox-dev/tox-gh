@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -91,6 +92,58 @@ def test_gh_commands_without_env_option(
     }).run(command)
     result.assert_success()
     assert expected in result.out.splitlines()
+
+
+@pytest.mark.parametrize(
+    ("github_actions", "toxenv", "config"),
+    [
+        pytest.param("", "", 'env_list = ["py"]', id="no-section"),
+        pytest.param("", "", '[gh]\nbase = "https://github.com"', id="non-list-base"),
+        pytest.param("true", "", '[gh.python]\n"3" = ["ci"]', id="github-actions"),
+        pytest.param("true", "explicit", '[gh.python]\n"3" = ["ci"]', id="github-actions-toxenv"),
+    ],
+)
+def test_gh_schema(
+    monkeypatch: MonkeyPatch, tox_project: ToxProjectCreator, github_actions: str, toxenv: str, config: str
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", github_actions)
+    monkeypatch.setenv("TOXENV", toxenv)
+    result = tox_project({"tox.toml": config}).run("schema", "--strict")
+    result.assert_success()
+
+    section = json.loads(result.out)["properties"]["gh"]
+    assert section["additionalProperties"] is False
+    assert set(section["properties"]) == {"python", "base"}
+    assert "TOX_GH_MAJOR_MINOR" not in os.environ
+
+
+@pytest.mark.parametrize(
+    ("github_actions", "toxenv", "args"),
+    [
+        pytest.param("", "", ("list",), id="local"),
+        pytest.param("true", "py", ("list",), id="toxenv"),
+        pytest.param("true", "", ("config", "-e", "py"), id="e-flag"),
+    ],
+)
+def test_gh_inactive_does_not_load_gh_section(
+    monkeypatch: MonkeyPatch,
+    tox_project: ToxProjectCreator,
+    github_actions: str,
+    toxenv: str,
+    args: tuple[str, ...],
+) -> None:
+    monkeypatch.setenv("GITHUB_ACTIONS", github_actions)
+    monkeypatch.setenv("TOXENV", toxenv)
+    result = tox_project({
+        "tox.toml": (
+            'env_list = ["py"]\n'
+            '[gh]\nbase = "https://github.com"\n'
+            '[env.py]\npackage = "skip"\n'
+            'description = { replace = "ref", of = ["gh", "base"] }\n'
+        )
+    }).run(*args)
+    result.assert_success()
+    assert "https://github.com" in result.out
 
 
 @pytest.mark.parametrize(
