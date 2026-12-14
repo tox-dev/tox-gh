@@ -96,7 +96,7 @@ def test_gh_commands_without_env_option(
 @pytest.mark.parametrize(
     ("github_actions", "toxenv", "config"),
     [
-        pytest.param("", "", "", id="no-section"),
+        pytest.param("", "", 'env_list = ["py"]', id="no-section"),
         pytest.param("", "", '[gh]\nbase = "https://github.com"', id="non-list-base"),
         pytest.param("true", "", '[gh.python]\n"3" = ["ci"]', id="github-actions"),
         pytest.param("true", "explicit", '[gh.python]\n"3" = ["ci"]', id="github-actions-toxenv"),
