@@ -2,6 +2,18 @@
 
 <!-- towncrier release notes start -->
 
+<a name="release-1-9-8"></a>
+
+## 1.9.8 (2026-12-14)
+
+<a name="release-1-9-8-fixed"></a>
+
+### Fixed
+
+- `tox schema` now always includes the `gh` section and emits valid JSON in GitHub Actions
+  ([#368](https://github.com/tox-dev/tox-gh/pull/368)) by [@cosmoh8sgrass](https://github.com/cosmoh8sgrass) and
+  [@gaborbernat](https://github.com/gaborbernat).
+
 <a name="release-1-9-7"></a>
 
 ## 1.9.7 (2026-12-11)
