@@ -126,7 +126,7 @@ _STATE: Final[threading.local] = threading.local()
 
 
 @impl
-def tox_on_install(tox_env: ToxEnv, arguments: Any, section: str, of_type: str) -> None:  # ruff:ignore[any-type, unused-function-argument] tox's hook spec fixes the signature
+def tox_on_install(tox_env: ToxEnv, arguments: Any, section: str, of_type: str) -> None:  # ruff:ignore[any-type, unused-function-parameter] tox's hook spec fixes the signature
     """
     Run before installing to prepare an environment.
 
@@ -171,7 +171,7 @@ def _end_install_group(tox_env: ToxEnv) -> None:
 
 
 @impl
-def tox_after_run_commands(tox_env: ToxEnv, exit_code: int, outcomes: list[Outcome]) -> None:  # ruff:ignore[unused-function-argument] tox's hook spec fixes the signature
+def tox_after_run_commands(tox_env: ToxEnv, exit_code: int, outcomes: list[Outcome]) -> None:  # ruff:ignore[unused-function-parameter] tox's hook spec fixes the signature
     """
     Run logic before after run commands.
 
