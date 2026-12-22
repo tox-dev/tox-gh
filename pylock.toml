@@ -828,7 +828,7 @@ sha256 = "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61"
 
 [[packages]]
 name = "devpi-client"
-version = "7.3.0"
+version = "7.4.0"
 marker = "\"test\" in dependency_groups"
 requires-python = ">=3.7"
 dependencies = [
@@ -845,26 +845,26 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "devpi_client-7.3.0.tar.gz"
-upload-time = 2026-04-30T11:13:38.167356+00:00
-url = "https://files.pythonhosted.org/packages/14/52/48baa46cc2cbc91bfd7df9533266e8969adbc3b83ad2983c0cee973d9674/devpi_client-7.3.0.tar.gz"
-size = 97522
+name = "devpi_client-7.4.0.tar.gz"
+upload-time = 2026-12-09T17:57:36.948923+00:00
+url = "https://files.pythonhosted.org/packages/44/4f/b1f583769b3f1e9022ce0e1350a1d4ae0ecb9592c55c40d08bb1df14fb2c/devpi_client-7.4.0.tar.gz"
+size = 101302
 
 [packages.sdist.hashes]
-sha256 = "03eda8adb28c2974de00bfd7186ad5a978e46adaca7bc957231f2dfa489abec7"
+sha256 = "4fa32d491821929fd9c5aa9a222ecf9c379bf6f7207ec7908bc0addc50ca6b51"
 
 [[packages.wheels]]
-name = "devpi_client-7.3.0-py3-none-any.whl"
-upload-time = 2026-04-30T11:13:36.615301+00:00
-url = "https://files.pythonhosted.org/packages/b3/64/2781d58acea82a4ff8956ba6d7633e71f1facbf0a20717bd62e62cf5fa82/devpi_client-7.3.0-py3-none-any.whl"
-size = 46648
+name = "devpi_client-7.4.0-py3-none-any.whl"
+upload-time = 2026-12-09T17:57:35.433681+00:00
+url = "https://files.pythonhosted.org/packages/f0/e7/2a7b8ef23ca793d5a1685483f9aff6359503692b497797739caebe6bcb16/devpi_client-7.4.0-py3-none-any.whl"
+size = 49950
 
 [packages.wheels.hashes]
-sha256 = "fa51a27eb0f98415426dc3d2488006345701441f8e7ad5d170b5c674c2910492"
+sha256 = "e626bf03ec42fa92befb32e76c62343971ecfc42831ce46c7bb88928035a1457"
 
 [[packages]]
 name = "devpi-common"
-version = "4.1.2"
+version = "4.2.0"
 marker = "\"test\" in dependency_groups"
 requires-python = ">=3.7"
 dependencies = [
@@ -875,26 +875,26 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "devpi_common-4.1.2.tar.gz"
-upload-time = 2026-10-27T13:59:48.726889+00:00
-url = "https://files.pythonhosted.org/packages/93/d2/9b78a7b9ac64a92513994ecd32faafae30608ec41e911096d3d57308671c/devpi_common-4.1.2.tar.gz"
-size = 862402
+name = "devpi_common-4.2.0.tar.gz"
+upload-time = 2026-12-14T11:59:51.684953+00:00
+url = "https://files.pythonhosted.org/packages/77/4c/a4f5bad9dddd2241ea674e44d2a31cb76c65cf88bec2771bae13b0c25a8a/devpi_common-4.2.0.tar.gz"
+size = 26187
 
 [packages.sdist.hashes]
-sha256 = "b51cb838c7ed60e4d5f81225cf62b917a47034aeb2525502a79414886a53637a"
+sha256 = "caf0929e43dc14ef9d08bf6d8cfca1aca99be793fb441968ba0ff993c9256815"
 
 [[packages.wheels]]
-name = "devpi_common-4.1.2-py3-none-any.whl"
-upload-time = 2026-10-27T13:59:47.154179+00:00
-url = "https://files.pythonhosted.org/packages/83/33/d1e76601f730e015c9aa648e97f914eb7cbbc3ed20763ad8763303fcabb2/devpi_common-4.1.2-py3-none-any.whl"
-size = 16931
+name = "devpi_common-4.2.0-py3-none-any.whl"
+upload-time = 2026-12-14T11:59:50.545404+00:00
+url = "https://files.pythonhosted.org/packages/5c/cb/26de1ad6e93e620ec2b5a0a77346e8e4f669636b01fd42e29e6fae5d7cf3/devpi_common-4.2.0-py3-none-any.whl"
+size = 17110
 
 [packages.wheels.hashes]
-sha256 = "73d639065930505227fd003dd525a27cfcf5044e7d48d25ba4873b6e3e659987"
+sha256 = "351c959d1a5a202a976776ace8478abe0c4694b97d0dc717ff5eb98af11bdadb"
 
 [[packages]]
 name = "devpi-process"
-version = "1.3.5"
+version = "1.4.1"
 marker = "\"test\" in dependency_groups"
 requires-python = ">=3.11"
 dependencies = [
@@ -904,22 +904,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "devpi_process-1.3.5.tar.gz"
-upload-time = 2026-12-06T18:20:40.250602+00:00
-url = "https://files.pythonhosted.org/packages/c3/a1/afbe4811e56640941dc9d2df4a81822910a959b618389764780f30d3086a/devpi_process-1.3.5.tar.gz"
-size = 54855
+name = "devpi_process-1.4.1.tar.gz"
+upload-time = 2026-12-15T00:21:04.282904+00:00
+url = "https://files.pythonhosted.org/packages/84/a3/3507c6dd9065e0626ba6700e4a25a1c827e6b8d13e9b0cc9124685cafdb7/devpi_process-1.4.1.tar.gz"
+size = 58079
 
 [packages.sdist.hashes]
-sha256 = "0999a3cc112b57fe68de3943e14b366c3b5df8c75de0a1a4c28fd3b856d2fafb"
+sha256 = "ec11dd1fa9a227ace648e6586b22df6661ff2abb93eb3e8da0f6a277b1a7de4a"
 
 [[packages.wheels]]
-name = "devpi_process-1.3.5-py3-none-any.whl"
-upload-time = 2026-12-06T18:20:38.771649+00:00
-url = "https://files.pythonhosted.org/packages/2f/87/969d360eae50c6c163ecab8448e80cfebcf7b8fd211934035a6f690e3d68/devpi_process-1.3.5-py3-none-any.whl"
-size = 64541
+name = "devpi_process-1.4.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:21:02.935279+00:00
+url = "https://files.pythonhosted.org/packages/72/99/939af8140c359131b3d5fc60ef4c19567caf3c7551a40f368337e779e781/devpi_process-1.4.1-py3-none-any.whl"
+size = 66346
 
 [packages.wheels.hashes]
-sha256 = "38e88adc6bdf414f37a338ae05d09cdc5f5ea40582b136e473df59ca0e48381d"
+sha256 = "7c32b500925012c94f0499a5584b2cbabec062e6280cbd7e7e695afc4a65e2b2"
 
 [[packages]]
 name = "devpi-server"
@@ -1000,27 +1000,27 @@ sha256 = "c42473c76db8d8e78477e8562988aab1dcfa4da9637dda7e09df746e2383ad55"
 
 [[packages]]
 name = "distlib"
-version = "0.4.4"
+version = "0.4.5"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "distlib-0.4.4.tar.gz"
-upload-time = 2026-10-16T13:56:34.203008+00:00
-url = "https://files.pythonhosted.org/packages/68/bc/d36966de7304047a1001a7559fbf266c464bb5d8cc85464536ef8c9bcc32/distlib-0.4.4.tar.gz"
-size = 621304
+name = "distlib-0.4.5.tar.gz"
+upload-time = 2026-12-10T09:04:48.215696+00:00
+url = "https://files.pythonhosted.org/packages/45/30/f92307340139a1313826cf048b116353d3d188b2df690f4c67cfbcfd23e2/distlib-0.4.5.tar.gz"
+size = 630436
 
 [packages.sdist.hashes]
-sha256 = "ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d"
+sha256 = "0e40821787eb8831fad1a5a240bc1492f4b206dac47b2f6307576109a6539020"
 
 [[packages.wheels]]
-name = "distlib-0.4.4-py2.py3-none-any.whl"
-upload-time = 2026-10-16T13:56:32.053304+00:00
-url = "https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl"
-size = 472099
+name = "distlib-0.4.5-py2.py3-none-any.whl"
+upload-time = 2026-12-10T09:04:46.775089+00:00
+url = "https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl"
+size = 474094
 
 [packages.wheels.hashes]
-sha256 = "cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638"
+sha256 = "5ecb9de421959c555a9c322614685c4584c5875030047663ae54042ffca80a61"
 
 [[packages]]
 name = "docutils"
@@ -1049,28 +1049,28 @@ sha256 = "08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4"
 
 [[packages]]
 name = "filelock"
-version = "4.4.0"
+version = "4.6.1"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups"
 requires-python = ">=3.11"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "filelock-4.4.0.tar.gz"
-upload-time = 2026-12-09T02:27:50.024753+00:00
-url = "https://files.pythonhosted.org/packages/e8/d7/4550cf95736e8392ac51d474c99985c279abb5305b425437a9defb5639f7/filelock-4.4.0.tar.gz"
-size = 750273
+name = "filelock-4.6.1.tar.gz"
+upload-time = 2026-12-15T00:35:53.187819+00:00
+url = "https://files.pythonhosted.org/packages/33/44/5d37914469482422d81588e1fa7b887f4ce7766bff6cae20fa3c954f306e/filelock-4.6.1.tar.gz"
+size = 771746
 
 [packages.sdist.hashes]
-sha256 = "231bf6e3e9e5802ef2f37bc67e03d0d8e9f2464090f31799f209bd49a9932aff"
+sha256 = "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
 
 [[packages.wheels]]
-name = "filelock-4.4.0-py3-none-any.whl"
-upload-time = 2026-12-09T02:27:48.455531+00:00
-url = "https://files.pythonhosted.org/packages/e3/88/614af9f7f73746f5fb3676485db921d8f9ca2be66c472f001d3bcbbb90a2/filelock-4.4.0-py3-none-any.whl"
-size = 245523
+name = "filelock-4.6.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:35:51.727164+00:00
+url = "https://files.pythonhosted.org/packages/27/2d/cbdad25dc8ade52160e1fae87031eec54e819efe1e8d2ea59e7c48428c22/filelock-4.6.1-py3-none-any.whl"
+size = 250431
 
 [packages.wheels.hashes]
-sha256 = "3f358d2245d3f320aded769a649944f75dfa20471b071d2f3ae2702b7c5f1029"
+sha256 = "0f1ee9110f1af1516e3261b747b6b0e37329f441130399837c305e1d1344a091"
 
 [[packages]]
 name = "h11"
@@ -1301,28 +1301,28 @@ sha256 = "f5ec41ed2629a508f5d0988eda142e190c9c6da971100612c4de9ad9f9b237ca"
 
 [[packages]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 marker = "\"pkg-meta\" in dependency_groups or \"test\" in dependency_groups"
 requires-python = ">=3.10"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "idna-3.21.tar.gz"
-upload-time = 2026-12-04T01:41:56.416604+00:00
-url = "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz"
-size = 225738
+name = "idna-3.22.tar.gz"
+upload-time = 2026-12-10T23:00:32.737868+00:00
+url = "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+size = 227462
 
 [packages.sdist.hashes]
-sha256 = "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+sha256 = "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
 
 [[packages.wheels]]
-name = "idna-3.21-py3-none-any.whl"
-upload-time = 2026-12-04T01:41:55.252470+00:00
-url = "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl"
-size = 69750
+name = "idna-3.22-py3-none-any.whl"
+upload-time = 2026-12-10T23:00:31.536272+00:00
+url = "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl"
+size = 70668
 
 [packages.wheels.hashes]
-sha256 = "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+sha256 = "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
 
 [[packages]]
 name = "iniconfig"
@@ -2103,28 +2103,28 @@ sha256 = "ad3550cc744648969ed3b810f33c9344f515ee8d8a8cec18e8f2c4a643c2181f"
 
 [[packages]]
 name = "platformdirs"
-version = "4.14.10"
+version = "4.15.1"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups or \"test\" in dependency_groups"
 requires-python = ">=3.11"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "platformdirs-4.14.10.tar.gz"
-upload-time = 2026-12-09T02:06:06.528160+00:00
-url = "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz"
-size = 88600
+name = "platformdirs-4.15.1.tar.gz"
+upload-time = 2026-12-15T00:35:16.390634+00:00
+url = "https://files.pythonhosted.org/packages/a2/2d/ee27732f2e2f29a14cbeaebfb5ffd4cd35e1d4336116dfc868c66b8868e6/platformdirs-4.15.1.tar.gz"
+size = 90190
 
 [packages.sdist.hashes]
-sha256 = "4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0"
+sha256 = "37a065fca59e22cfaa8774a1782e1583323c7675f6c2561f69a015d6669f6251"
 
 [[packages.wheels]]
-name = "platformdirs-4.14.10-py3-none-any.whl"
-upload-time = 2026-12-09T02:06:04.913253+00:00
-url = "https://files.pythonhosted.org/packages/30/d1/e53f93d1c9aa896c5ac3519fe96f159a04b7f2c141ffe44c5791014ea0ac/platformdirs-4.14.10-py3-none-any.whl"
-size = 94491
+name = "platformdirs-4.15.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:35:14.959642+00:00
+url = "https://files.pythonhosted.org/packages/7f/ce/807b8c140698bef8dcd0d878ac05772db37971ba7c31f735aaba62632987/platformdirs-4.15.1-py3-none-any.whl"
+size = 95574
 
 [packages.wheels.hashes]
-sha256 = "07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207"
+sha256 = "0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630"
 
 [[packages]]
 name = "pluggy"
@@ -2348,7 +2348,7 @@ sha256 = "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
 
 [[packages]]
 name = "pyproject-api"
-version = "1.13.0"
+version = "1.14.1"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups"
 requires-python = ">=3.11"
 dependencies = [
@@ -2357,22 +2357,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "pyproject_api-1.13.0.tar.gz"
-upload-time = 2026-12-09T02:06:56.833191+00:00
-url = "https://files.pythonhosted.org/packages/34/ab/2e52f6c57a14efee1613aa946a5bad7b3be98a3c27b73d4e81bb14899509/pyproject_api-1.13.0.tar.gz"
-size = 74064
+name = "pyproject_api-1.14.1.tar.gz"
+upload-time = 2026-12-15T00:18:28.966462+00:00
+url = "https://files.pythonhosted.org/packages/83/03/70af1d8c81f5a2a989c1831589a1c623dd7d14f95d483c02217cf4686b02/pyproject_api-1.14.1.tar.gz"
+size = 76945
 
 [packages.sdist.hashes]
-sha256 = "8e6b10ef8cd3282528e72a43174b28058e5a2e518021590e8efd37c14880c5e4"
+sha256 = "dead4b9c575bffaa898c932c29ab9dd5ca90941d2d4afd0f5e22603ac9091d77"
 
 [[packages.wheels]]
-name = "pyproject_api-1.13.0-py3-none-any.whl"
-upload-time = 2026-12-09T02:06:55.552233+00:00
-url = "https://files.pythonhosted.org/packages/a4/40/cc9d1a9061c5348a6fa16c5c3751a4c2aaf52271e66b4c4e6077353a7170/pyproject_api-1.13.0-py3-none-any.whl"
-size = 68024
+name = "pyproject_api-1.14.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:18:27.843397+00:00
+url = "https://files.pythonhosted.org/packages/e1/f6/a6350dcdcb1086fc7f96fd2da47bc006bbc9d55b22cd83de3a635ad63eae/pyproject_api-1.14.1-py3-none-any.whl"
+size = 69293
 
 [packages.wheels.hashes]
-sha256 = "4d3624f467f5cc0fd00b1c9d69505ca2c95c947b9e717db7a6170ad6ba81442a"
+sha256 = "3541f587ecea88c9569766dd470e3456049208795a74b4b32454f72b186c9d98"
 
 [[packages]]
 name = "pyproject-hooks"
@@ -2555,7 +2555,7 @@ sha256 = "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c"
 
 [[packages]]
 name = "python-discovery"
-version = "1.9.11"
+version = "1.9.14"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups"
 requires-python = ">=3.9"
 dependencies = [
@@ -2564,22 +2564,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "python_discovery-1.9.11.tar.gz"
-upload-time = 2026-12-09T00:03:39.369860+00:00
-url = "https://files.pythonhosted.org/packages/a8/94/0c9e79ea588ede8f0dd314f0198c8053fbd517cd1c3dcbf88d0ffce863ee/python_discovery-1.9.11.tar.gz"
-size = 154872
+name = "python_discovery-1.9.14.tar.gz"
+upload-time = 2026-12-15T00:14:52.261366+00:00
+url = "https://files.pythonhosted.org/packages/b3/c8/49f28623dd01ac964e3410155d73a4c08fc425aa8597343e23e003a76284/python_discovery-1.9.14.tar.gz"
+size = 157500
 
 [packages.sdist.hashes]
-sha256 = "08c3b3f48ddd712f537bd7b85998529fadcc258102aaa859f2f9fcc8ee3d479e"
+sha256 = "fe8ef14fa0cf529ff55f3a97b3b7bb271b736195cc51446fb1ba293be46d0062"
 
 [[packages.wheels]]
-name = "python_discovery-1.9.11-py3-none-any.whl"
-upload-time = 2026-12-09T00:03:37.999204+00:00
-url = "https://files.pythonhosted.org/packages/6a/4c/f77aa7340efc95219c48ff34a4c9f7f34808220b32e1ad7258b54c2c5e2f/python_discovery-1.9.11-py3-none-any.whl"
-size = 100854
+name = "python_discovery-1.9.14-py3-none-any.whl"
+upload-time = 2026-12-15T00:14:51.061322+00:00
+url = "https://files.pythonhosted.org/packages/35/c3/beb6bc72b975da2463e170ec11d4a41e91eaf1e13f6229675224b0059fa0/python_discovery-1.9.14-py3-none-any.whl"
+size = 101476
 
 [packages.wheels.hashes]
-sha256 = "d6807cc4100f1479bf06e0758bccd07e51781da9562cae90ab24252516f0fc66"
+sha256 = "371c2c51ee56565568e6fbd4e969284bac43229faedf22a1dfe307aa6cf2e52e"
 
 [[packages]]
 name = "python-sbom"
@@ -2614,28 +2614,28 @@ sha256 = "db79ba585768e1b996b43d15b7fcd635b570a44cc811a53089535f31a46facd7"
 
 [[packages]]
 name = "python-sbom-backend"
-version = "0.1.0"
+version = "0.1.1"
 marker = "\"build\" in dependency_groups"
 requires-python = ">=3.9"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "python_sbom_backend-0.1.0.tar.gz"
-upload-time = 2026-12-14T23:46:03.424489+00:00
-url = "https://files.pythonhosted.org/packages/8f/43/75dcfa5ad0b78a048fa78708966cc71a7496f856ea4c625b87b6aab776a4/python_sbom_backend-0.1.0.tar.gz"
-size = 4083
+name = "python_sbom_backend-0.1.1.tar.gz"
+upload-time = 2026-12-15T00:19:03.893320+00:00
+url = "https://files.pythonhosted.org/packages/26/6c/794735b6d6026328600ac697b27d9a49ac7b7682f01d1169e5b562d3e863/python_sbom_backend-0.1.1.tar.gz"
+size = 4483
 
 [packages.sdist.hashes]
-sha256 = "b58650e8fb0a74c886238e2118da60fde4019612f0ee59ea89ee9509addc721f"
+sha256 = "d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49"
 
 [[packages.wheels]]
-name = "python_sbom_backend-0.1.0-py3-none-any.whl"
-upload-time = 2026-12-14T23:46:02.139523+00:00
-url = "https://files.pythonhosted.org/packages/26/72/50a8d7b514298625b39b2c927cb74609289bcf526ed3af6aa7e6db392c57/python_sbom_backend-0.1.0-py3-none-any.whl"
-size = 4764
+name = "python_sbom_backend-0.1.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:19:02.973461+00:00
+url = "https://files.pythonhosted.org/packages/15/17/c55982f2bf0a97e1370277f631cc2fbc333c66ab247ce127e7a60fca0c4c/python_sbom_backend-0.1.1-py3-none-any.whl"
+size = 5170
 
 [packages.wheels.hashes]
-sha256 = "87b9cf025112a49be83e18a4d3358dbfec07de0001000b2268b58055a2badbb7"
+sha256 = "59f65df170b6bf9666db937af682f0815f20ca5df6fd498af92b5bdf62871599"
 
 [[packages]]
 name = "pywin32-ctypes"
@@ -3081,7 +3081,7 @@ sha256 = "ae4d223e6aadaff98d29b7f09e58d9c9ccf4cd3b455a2d2e0486d432cd8bf660"
 
 [[packages]]
 name = "tox"
-version = "4.68.0"
+version = "4.69.1"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups"
 requires-python = ">=3.11"
 dependencies = [
@@ -3099,26 +3099,26 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "tox-4.68.0.tar.gz"
-upload-time = 2026-12-09T02:12:10.879284+00:00
-url = "https://files.pythonhosted.org/packages/23/0b/ed8bc39982b46823a328e6ab019ac8142952ed5ea20e36cad0c3f598cf6f/tox-4.68.0.tar.gz"
-size = 536870
+name = "tox-4.69.1.tar.gz"
+upload-time = 2026-12-15T00:54:41.859477+00:00
+url = "https://files.pythonhosted.org/packages/2d/30/bc687eee5da76207ee0f408d08994b82ed198613a89d3e501135401082c1/tox-4.69.1.tar.gz"
+size = 593595
 
 [packages.sdist.hashes]
-sha256 = "a095223adfe4aa5acad5eafe9b18852fad2bcd28eb24e5ecf31bd3427198e80a"
+sha256 = "06915b403ff4823a4e882f4e6d90cf1234215ad9d4a64439ee116a34785dfe8d"
 
 [[packages.wheels]]
-name = "tox-4.68.0-py3-none-any.whl"
-upload-time = 2026-12-09T02:12:08.915765+00:00
-url = "https://files.pythonhosted.org/packages/de/74/f5f3ba120ce9eb65de7c4c06758287ac2a4100189f3feabcf41fd35c136c/tox-4.68.0-py3-none-any.whl"
-size = 404769
+name = "tox-4.69.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:54:39.984262+00:00
+url = "https://files.pythonhosted.org/packages/8c/f3/d69f71c27877164e22bd40bc7ef2eb2b4d6d03d535c3cefc99c235de1752/tox-4.69.1-py3-none-any.whl"
+size = 426908
 
 [packages.wheels.hashes]
-sha256 = "4c573ee05ef70faa964990e90a1fc8f4e0f81b0b5f173c4eedd51437ca9e0b92"
+sha256 = "0aa9cbc5418ec19d7e72fdfb17e0c3d752097c5c15d8cf7841b96733db9fb023"
 
 [[packages]]
 name = "tox-uv"
-version = "1.38.0"
+version = "1.39.3"
 marker = "\"ci\" in dependency_groups"
 requires-python = ">=3.11"
 dependencies = [
@@ -3128,17 +3128,17 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [[packages.wheels]]
-name = "tox_uv-1.38.0-py3-none-any.whl"
-upload-time = 2026-12-09T02:23:48.273729+00:00
-url = "https://files.pythonhosted.org/packages/bf/23/9545b0a2613096f62493ffb889c5fcbc9553d3b28b78d88ff918bd5a132f/tox_uv-1.38.0-py3-none-any.whl"
-size = 66380
+name = "tox_uv-1.39.3-py3-none-any.whl"
+upload-time = 2026-12-15T00:26:57.435044+00:00
+url = "https://files.pythonhosted.org/packages/97/93/b4909d60a2d8c8c65a6e6b678e3e207bdcd5943c653d79e80fd678fbd1bd/tox_uv-1.39.3-py3-none-any.whl"
+size = 67889
 
 [packages.wheels.hashes]
-sha256 = "e761a031c4278e2edc2efdf4106f3ea1f6dedb79631ef44a95d0e1d8ae586c2c"
+sha256 = "af051729d20767e4d063926229200184ba4680eabcc69704277d5753a469da59"
 
 [[packages]]
 name = "tox-uv-bare"
-version = "1.38.0"
+version = "1.39.3"
 marker = "\"ci\" in dependency_groups"
 requires-python = ">=3.11"
 dependencies = [
@@ -3148,22 +3148,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "tox_uv_bare-1.38.0.tar.gz"
-upload-time = 2026-12-09T02:23:50.734172+00:00
-url = "https://files.pythonhosted.org/packages/4a/b2/4d3fc5d92a01709b9ec81a5a8067949e1741255fa62bc670401a14f6a255/tox_uv_bare-1.38.0.tar.gz"
-size = 43655
+name = "tox_uv_bare-1.39.3.tar.gz"
+upload-time = 2026-12-15T00:26:59.844634+00:00
+url = "https://files.pythonhosted.org/packages/d8/45/5f1f1daf91f20b2a070e0f8475cdc454e81088b4b02fc25ac7a85cf1e240/tox_uv_bare-1.39.3.tar.gz"
+size = 48398
 
 [packages.sdist.hashes]
-sha256 = "e355c15ed8d6ddffefa171f381b3e16481f494ab84c365d4676cd60ac2033e33"
+sha256 = "4c9558ce65e818f7c0c4245ef57c18ec8877d746d012f6fd1972c93fd9954d14"
 
 [[packages.wheels]]
-name = "tox_uv_bare-1.38.0-py3-none-any.whl"
-upload-time = 2026-12-09T02:23:49.475971+00:00
-url = "https://files.pythonhosted.org/packages/9f/7d/497309a3ed078efff24920a3d0d603ad1bdd691721aad9a83a7772e7b1bd/tox_uv_bare-1.38.0-py3-none-any.whl"
-size = 84392
+name = "tox_uv_bare-1.39.3-py3-none-any.whl"
+upload-time = 2026-12-15T00:26:58.793996+00:00
+url = "https://files.pythonhosted.org/packages/9c/97/84006948a483035ef3d365171c31a966ef388bbf19ef9542170af5078c8f/tox_uv_bare-1.39.3-py3-none-any.whl"
+size = 87109
 
 [packages.wheels.hashes]
-sha256 = "ba166b3ca7f98a7ecda3c9d774b8b4b72db0d72bbec10e33266ca1d0cdea2957"
+sha256 = "9dc8a6a23f3c6f1fbb3238a90c4205f103ac491e671122a6bd56c6b10b5db7cd"
 
 [[packages]]
 name = "translationstring"
@@ -3329,71 +3329,71 @@ sha256 = "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
 
 [[packages]]
 name = "urllib3"
-version = "2.8.0"
+version = "2.8.1"
 marker = "\"pkg-meta\" in dependency_groups or \"test\" in dependency_groups"
 requires-python = ">=3.10"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "urllib3-2.8.0.tar.gz"
-upload-time = 2026-09-15T19:29:36.253420+00:00
-url = "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz"
-size = 458972
+name = "urllib3-2.8.1.tar.gz"
+upload-time = 2026-12-15T06:58:42.355697+00:00
+url = "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz"
+size = 538743
 
 [packages.sdist.hashes]
-sha256 = "63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"
+sha256 = "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
 
 [[packages.wheels]]
-name = "urllib3-2.8.0-py3-none-any.whl"
-upload-time = 2026-09-15T19:29:34.577402+00:00
-url = "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl"
-size = 135717
+name = "urllib3-2.8.1-py3-none-any.whl"
+upload-time = 2026-12-15T06:58:41.065839+00:00
+url = "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl"
+size = 137362
 
 [packages.wheels.hashes]
-sha256 = "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+sha256 = "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
 
 [[packages]]
 name = "uv"
-version = "0.13.13"
+version = "0.13.15"
 marker = "\"ci\" in dependency_groups or \"pkg-meta\" in dependency_groups"
 requires-python = ">=3.8"
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "uv-0.13.13.tar.gz"
-upload-time = 2026-12-04T15:13:57.174710+00:00
-url = "https://files.pythonhosted.org/packages/d3/d3/495d1f84c27ccde40c4a18b05189488782a3796bbbf4f3e8a6567ccb6b49/uv-0.13.13.tar.gz"
-size = 7670409
+name = "uv-0.13.15.tar.gz"
+upload-time = 2026-12-12T10:34:14.597462+00:00
+url = "https://files.pythonhosted.org/packages/2d/58/009a3260233dd06480b11867fd7ae54dbde8056b45cb4ace6bf6a2af54a8/uv-0.13.15.tar.gz"
+size = 7702698
 
 [packages.sdist.hashes]
-sha256 = "27e52e46bbb9d6e50c7ddc04e8a836348d122fdd3a7b0a6b96c53ee75ea3d1d4"
+sha256 = "3bf2627eccff964b5f1d191a080329dd6be5bcc49db3b4ea473137d2ace99e4c"
 
 [[packages.wheels]]
-name = "uv-0.13.13-py3-none-macosx_11_0_arm64.whl"
-upload-time = 2026-12-04T15:13:19.956122+00:00
-url = "https://files.pythonhosted.org/packages/03/31/eaf2a50ef5d8a1f82ba4f3563735f38f080ff3fdf34760e27a1df5d8a409/uv-0.13.13-py3-none-macosx_11_0_arm64.whl"
-size = 14883579
+name = "uv-0.13.15-py3-none-macosx_11_0_arm64.whl"
+upload-time = 2026-12-12T10:33:35.411771+00:00
+url = "https://files.pythonhosted.org/packages/11/e6/4aa347863e6dfd61e834e529ea8b0d16e357cc798ced8af406cc13cb1f35/uv-0.13.15-py3-none-macosx_11_0_arm64.whl"
+size = 15087863
 
 [packages.wheels.hashes]
-sha256 = "c2fb77e3002ee32e993f964a0f5edb2df289bf4e20ca0cc4f0b82e0668910c02"
+sha256 = "ad07db18d9b73584fdd080232756121175c8444f09a1c2198c5652f5ff28a796"
 
 [[packages.wheels]]
-name = "uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-upload-time = 2026-12-04T15:13:37.440635+00:00
-url = "https://files.pythonhosted.org/packages/98/42/8826fee580a06e9f8dff54ea832cd742f802f1d0e8e8472b3326b2b487ef/uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
-size = 17864788
+name = "uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+upload-time = 2026-12-12T10:33:52.680879+00:00
+url = "https://files.pythonhosted.org/packages/3c/02/3b4eb5ec9e7fa1dc7d195a09e46dbc828ba671f728d7fe257ae6ec77c7b5/uv-0.13.15-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+size = 18220893
 
 [packages.wheels.hashes]
-sha256 = "282acd989aab172885143c209d8ecf3b5cce1d38a8756f243567853039f26dde"
+sha256 = "58264a947daa2a6da71cd7d63542c0cb3369e70aec905fa13d936d7c67c93b28"
 
 [[packages.wheels]]
-name = "uv-0.13.13-py3-none-win_amd64.whl"
-upload-time = 2026-12-04T15:13:53.123569+00:00
-url = "https://files.pythonhosted.org/packages/59/e9/646732e4df8bf1bae092fc6ec6ba7342e761765e21be7abc9407d55d7212/uv-0.13.13-py3-none-win_amd64.whl"
-size = 15827532
+name = "uv-0.13.15-py3-none-win_amd64.whl"
+upload-time = 2026-12-12T10:34:10.227657+00:00
+url = "https://files.pythonhosted.org/packages/c6/3b/0c1e2fe29bb0d87f6ba80b278c70f1d6b773646b548c56e8c99c5e48ac4c/uv-0.13.15-py3-none-win_amd64.whl"
+size = 16156297
 
 [packages.wheels.hashes]
-sha256 = "1ea07f3b99c765389a9373b132d221da89fe592571a10c561a7f0571c5a2292f"
+sha256 = "6183584b554ee33119f58fde4fb7b30bbabc31515a8b4f6bcc7933dc9810c97b"
 
 [[packages]]
 name = "vcs-versioning"
@@ -3450,7 +3450,7 @@ sha256 = "0845808a985976acbceaa1fbb871c7fac4fb28ae75453232970e9c2c2866dbf4"
 
 [[packages]]
 name = "virtualenv"
-version = "21.17.0"
+version = "21.18.1"
 marker = "\"ci\" in dependency_groups or \"project-runtime\" in dependency_groups"
 requires-python = ">=3.10"
 dependencies = [
@@ -3463,22 +3463,22 @@ dependencies = [
 index = "https://pypi.org/simple/"
 
 [packages.sdist]
-name = "virtualenv-21.17.0.tar.gz"
-upload-time = 2026-12-09T02:48:33.439586+00:00
-url = "https://files.pythonhosted.org/packages/47/77/f1cb571f5845aaa6ae7a846a9a3b8a1b16d7050efdf202895268a13a58a5/virtualenv-21.17.0.tar.gz"
-size = 3061033
+name = "virtualenv-21.18.1.tar.gz"
+upload-time = 2026-12-15T00:14:00.456165+00:00
+url = "https://files.pythonhosted.org/packages/e5/d8/4b6a9b18aba5411b42b6064cba5e8fd1c9be8ee8e16b46bb7d18ad2df621/virtualenv-21.18.1.tar.gz"
+size = 3069047
 
 [packages.sdist.hashes]
-sha256 = "8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144"
+sha256 = "a7bd065c3ac0c1d22f541065acfe4eb9ca047adac454d2585e8db0a77d4ce116"
 
 [[packages.wheels]]
-name = "virtualenv-21.17.0-py3-none-any.whl"
-upload-time = 2026-12-09T02:48:31.659589+00:00
-url = "https://files.pythonhosted.org/packages/5f/8b/d80188e843199c927159738580335ee02c72eaeee21ad0a159b593294838/virtualenv-21.17.0-py3-none-any.whl"
-size = 3011780
+name = "virtualenv-21.18.1-py3-none-any.whl"
+upload-time = 2026-12-15T00:13:58.834303+00:00
+url = "https://files.pythonhosted.org/packages/bb/6b/8cbe09069637bb76cf5ef86bef7c273fdd95a7f10b9584b365e34494eb47/virtualenv-21.18.1-py3-none-any.whl"
+size = 3014262
 
 [packages.wheels.hashes]
-sha256 = "3556e39823d66ebc10ee1bb9e946613b4cec6d0ebc9ee1faa094c266cdeb0143"
+sha256 = "db604e21fd6dcdac97f0da4eb01b884f06d3845734cfbda90dbe2d59ad410cf7"
 
 [[packages]]
 name = "waitress"
@@ -3704,14 +3704,14 @@ size = 221568
 sha256 = "10f15d6b70842405755d6ef128d731ff14f2f655bad56b7fe5d19588c24d08bc"
 
 [tool.nab]
-nab-version = "0.0.32"
-created-at = 2026-12-16T03:26:10.584116+00:00
+nab-version = "0.0.34"
+created-at = 2026-12-22T17:04:25.400550+00:00
 command-line = [
     "nab",
     "lock",
+    "--no-cache",
     "--all-groups",
     "--all-extras",
-    "--no-cache",
     "--upgrade",
 ]
 input-path = "pyproject.toml"
@@ -3725,6 +3725,6 @@ platforms = [
 
 [tool.nab.validation]
 version = 1
-all-inputs-sha256 = "69738aef68c3e61670c020bb400b1622db06b8b1f64efaa175b94dc6a2389546"
-selection-inputs-sha256 = "ad30ed2f59c5acdd2ce19a9b2dc2d7e2bdaa2601ee7a1d315ed5f870b0795a9d"
-contents-sha256 = "e10dcd415cae726b373127c6ad7830d7145ca5caec1c4bd591f8033e01b02aa8"
+all-inputs-sha256 = "d66a0b9be4e07dd7209b5d3199e08dc5b6be7cafcbc82a66392e7e911027902c"
+selection-inputs-sha256 = "a47f7500d8986fe57bf1093aad89525570b19231427b645ccb5350055d8ad47b"
+contents-sha256 = "be2b7c233adaf11e6fb6e235b18b2c8bd8c0ef3db6cea9d71634224dc0635f5d"
