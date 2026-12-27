@@ -103,7 +103,12 @@ def _get_python_version_keys() -> list[str]:
         # a freethreaded version such as 3.14t falls back to 3.14, as it does when detected
         if _FREETHREADED_VERSION.fullmatch(major_minor_version):
             return [major_minor_version, major_minor_version[:-1], major_minor_version.split(".")[0]]
-        return [major_minor_version, major_minor_version.split(".")[0]]
+        major_version = major_minor_version.split(".")[0]
+        keys = [major_minor_version, major_version]
+        # PyPy also accepts the legacy pypy3 key, as it does when detected
+        if _PYPY_VERSION.fullmatch(major_minor_version):
+            keys.append(major_version.replace("pypy-", "pypy", 1))
+        return keys
     python_exe = shutil.which("python") or sys.executable
     if (info := PythonInfo.from_exe(exe=python_exe)) is None:
         msg = f"failed to detect Python version from {python_exe}, set TOX_GH_MAJOR_MINOR environment variable"
@@ -120,6 +125,7 @@ def _get_python_version_keys() -> list[str]:
 
 
 _FREETHREADED_VERSION: Final[re.Pattern[str]] = re.compile(r"\d+\.\d+t")
+_PYPY_VERSION: Final[re.Pattern[str]] = re.compile(r"pypy-\d+(?:\.\d+)?")
 
 
 _STATE: Final[threading.local] = threading.local()
