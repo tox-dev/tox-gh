@@ -104,8 +104,7 @@ def _get_python_version_keys() -> list[str]:
         # fall back through the major.minor keys, as detection does, instead of jumping straight to the major
         if match := _EXPLICIT_VERSION.fullmatch(major_minor_version):
             major, minor, threaded = match["major"], match["minor"], match["threaded"] or ""
-            keys = [major_minor_version, f"{major}.{minor}{threaded}", f"{major}.{minor}", major]
-            return list(dict.fromkeys(keys))
+            return list(dict.fromkeys([major_minor_version, f"{major}.{minor}{threaded}", f"{major}.{minor}", major]))
         return [major_minor_version, major_minor_version.split(".")[0]]
     python_exe = shutil.which("python") or sys.executable
     if (info := PythonInfo.from_exe(exe=python_exe)) is None:
@@ -122,7 +121,16 @@ def _get_python_version_keys() -> list[str]:
     return [major_minor_version, major_version]
 
 
-_EXPLICIT_VERSION: Final[re.Pattern[str]] = re.compile(r"(?P<major>\d+)\.(?P<minor>\d+)(?:\.\d+)?(?P<threaded>t)?")
+_EXPLICIT_VERSION: Final[re.Pattern[str]] = re.compile(
+    r"""
+    (?P<major>\d+)   # major version
+    \.               # dot
+    (?P<minor>\d+)   # minor version
+    (?:\.\d+)?      # optional micro version
+    (?P<threaded>t)?  # optional freethreaded suffix
+    """,
+    re.VERBOSE,
+)
 
 
 _STATE: Final[threading.local] = threading.local()
