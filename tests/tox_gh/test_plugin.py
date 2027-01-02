@@ -474,6 +474,19 @@ def test_freethreaded_python_detection(
         pytest.param("3.14t", "3.14=standard\n    3=major", "standard", id="freethreaded-falls-back-to-minor"),
         pytest.param("3.14", "3.14t=threaded\n    3.14=standard\n    3=major", "standard", id="standard"),
         pytest.param("3.14t", "3=major", "major", id="freethreaded-falls-back-to-major"),
+        pytest.param("pypy-3.13", "pypy3=legacy", "legacy", id="pypy-falls-back-to-legacy-major"),
+        pytest.param("pypy-3", "pypy3=legacy", "legacy", id="pypy-major-falls-back-to-legacy-major"),
+        pytest.param(
+            "pypy-3.13",
+            "pypy-3.13=minor\n    pypy-3=major\n    pypy3=legacy",
+            "minor",
+            id="pypy-prefers-minor",
+        ),
+        pytest.param("pypy-3.13", "pypy-3=major\n    pypy3=legacy", "major", id="pypy-prefers-major"),
+        pytest.param("pypy3.13", "pypy-3.13=minor\n    pypy3=legacy", "minor", id="pypy-without-dash-finds-minor"),
+        pytest.param("pypy3.13", "pypy-3=major\n    pypy3=legacy", "major", id="pypy-without-dash-finds-major"),
+        pytest.param("pypy-3.13-v7.3.20", "pypy-3.13=minor", "minor", id="pypy-release-falls-back-to-minor"),
+        pytest.param("pypy3.13-nightly", "pypy-3=major", "major", id="pypy-nightly-falls-back-to-major"),
     ],
 )
 def test_major_minor_env_var_fallback(
