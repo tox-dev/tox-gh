@@ -364,8 +364,10 @@ CPython), and extract major and minor version numbers.
 
 The detection returns a prioritized list of version keys to try. For freethreaded CPython 3.13, it returns
 `["3.13t", "3.13", "3"]`. For standard CPython 3.13, it returns `["3.13", "3"]`. For PyPy 3.13, it returns
-`["pypy-3.13", "pypy-3", "pypy3"]`. A `TOX_GH_MAJOR_MINOR` value gives the value itself, then for a freethreaded value
-such as `3.13t` the matching standard version, then the major version: `["3.13t", "3.13", "3"]`.
+`["pypy-3.13", "pypy-3", "pypy3"]`. A `TOX_GH_MAJOR_MINOR` value gives the value itself, then the keys automatic
+detection would give for its major and minor version, so a value that pins a micro version also matches a `3.13` key:
+`3.13t` gives `["3.13t", "3.13", "3"]`, `3.13.1` gives `["3.13.1", "3.13", "3"]` and `3.13.1t` gives
+`["3.13.1t", "3.13t", "3.13", "3"]`.
 
 The plugin uses the first matching key found in your `[gh.python]` configuration.
 

@@ -474,6 +474,21 @@ def test_freethreaded_python_detection(
         pytest.param("3.14t", "3.14=standard\n    3=major", "standard", id="freethreaded-falls-back-to-minor"),
         pytest.param("3.14", "3.14t=threaded\n    3.14=standard\n    3=major", "standard", id="standard"),
         pytest.param("3.14t", "3=major", "major", id="freethreaded-falls-back-to-major"),
+        pytest.param("3.12.7", "3.12.7=micro\n    3.12=standard\n    3=major", "micro", id="micro-key"),
+        pytest.param("3.12.7", "3.12=standard\n    3=major", "standard", id="micro-falls-back-to-minor"),
+        pytest.param("3.12.7", "3=major", "major", id="micro-falls-back-to-major"),
+        pytest.param(
+            "3.14.1t",
+            "3.14t=threaded\n    3.14=standard\n    3=major",
+            "threaded",
+            id="freethreaded-micro-falls-back-to-threaded",
+        ),
+        pytest.param(
+            "3.14.1t",
+            "3.14=standard\n    3=major",
+            "standard",
+            id="freethreaded-micro-falls-back-to-minor",
+        ),
     ],
 )
 def test_major_minor_env_var_fallback(
