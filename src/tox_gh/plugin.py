@@ -100,11 +100,10 @@ class _GhActionsConfigSet(ConfigSet):
 def _get_python_version_keys() -> list[str]:
     if os.environ.get("TOX_GH_MAJOR_MINOR", ""):
         major_minor_version = os.environ["TOX_GH_MAJOR_MINOR"]
-        # a matrix value may pin the micro version (3.12.7) or carry the freethreaded suffix (3.14t, 3.14.1t);
-        # fall back through the major.minor keys, as detection does, instead of jumping straight to the major
+        # a matrix value may pin the micro (3.12.7) or be freethreaded (3.14.1t), so fall back as detection does
         if match := _EXPLICIT_VERSION.fullmatch(major_minor_version):
-            major, minor, threaded = match["major"], match["minor"], match["threaded"] or ""
-            return list(dict.fromkeys([major_minor_version, f"{major}.{minor}{threaded}", f"{major}.{minor}", major]))
+            minor = match["minor"]
+            return list(dict.fromkeys([major_minor_version, f"{minor}{match['threaded']}", minor, match["major"]]))
         return [major_minor_version, major_minor_version.split(".")[0]]
     python_exe = shutil.which("python") or sys.executable
     if (info := PythonInfo.from_exe(exe=python_exe)) is None:
@@ -123,11 +122,9 @@ def _get_python_version_keys() -> list[str]:
 
 _EXPLICIT_VERSION: Final[re.Pattern[str]] = re.compile(
     r"""
-    (?P<major>\d+)   # major version
-    \.               # dot
-    (?P<minor>\d+)   # minor version
-    (?:\.\d+)?      # optional micro version
-    (?P<threaded>t)?  # optional freethreaded suffix
+    (?P<minor>(?P<major>\d+)\.\d+)  # major.minor, with the major alone
+    (?:\.\d+)?                      # micro
+    (?P<threaded>t?)                # freethreaded suffix
     """,
     re.VERBOSE,
 )
